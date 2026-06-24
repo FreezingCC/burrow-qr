@@ -59,9 +59,10 @@ burrow-qr from-frpc --proxy ssh \
 ```
 
 `from-frpc` auto-reads `serverAddr / serverPort / auth.token` and the chosen
-proxy's `secretKey` from `frpc.toml` (default `/etc/frp/frpc.toml`); you only
-supply the SSH login (which isn't in `frpc.toml`). A QR code is drawn right in the
-terminal — scan it with your phone.
+proxy's `secretKey` from your `frpc.toml`; you only supply the SSH login (which
+isn't in `frpc.toml`). The config is **auto-located** — it inspects the running
+frpc process's `-c` arg, then the systemd unit, then common paths — or pass
+`--config <path>`. A QR code is drawn right in the terminal — scan it with your phone.
 
 > 💡 Use a dedicated **ed25519** key for the phone (small, so the QR stays sparse
 > and easy to scan; independently revocable; doesn't expose your main key):
@@ -109,7 +110,7 @@ burrow-qr direct \
 | `--invert` | invert colors for dark-background terminals |
 | `--print-url` | also print the raw `burrow://` string (contains secrets — mind scrollback) |
 
-`from-frpc` only: `--config <path to frpc.toml>`, `--proxy <stcp proxy name>`.
+`from-frpc` only: `--config <path>` (auto-located if omitted), `--proxy <stcp proxy name>`.
 
 ## ⚠️ Security
 

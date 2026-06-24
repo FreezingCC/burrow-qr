@@ -65,7 +65,7 @@ direct flags:
   --host --port
 
 from-frpc flags:
-  --config FILE  frpc.toml 路径（默认 /etc/frp/frpc.toml）
+  --config FILE  frpc.toml 路径（默认自动定位：运行中进程 -c / systemd / 常见路径）
   --proxy NAME   用哪个 stcp proxy（配置里有多个 stcp 时必填）
   （SSH 登录仍需 --user + --password/--private-key-file，这些不在 frpc.toml 里）
 
@@ -98,7 +98,7 @@ func run(args []string, stdout, stderr io.Writer) int {
 	}
 
 	if args[0] == "from-frpc" {
-		if err := applyFrpcConfig(opts); err != nil {
+		if err := applyFrpcConfig(opts, stderr); err != nil {
 			fmt.Fprintf(stderr, "读取 frpc 配置失败: %v\n", err)
 			return 1
 		}
@@ -177,9 +177,19 @@ type options struct {
 }
 
 // applyFrpcConfig fills the frp transport fields from an frpc.toml so the user
-// only has to supply the SSH login (which isn't in frpc.toml).
-func applyFrpcConfig(o *options) error {
-	cfg, err := frpc.Parse(o.configPath)
+// only has to supply the SSH login (which isn't in frpc.toml). When --config is
+// empty it auto-discovers the active config (running process / systemd / common paths).
+func applyFrpcConfig(o *options, stderr io.Writer) error {
+	path := o.configPath
+	if path == "" {
+		p, err := frpc.Discover()
+		if err != nil {
+			return err
+		}
+		path = p
+		fmt.Fprintf(stderr, "已自动定位 frpc 配置: %s\n", path)
+	}
+	cfg, err := frpc.Parse(path)
 	if err != nil {
 		return err
 	}

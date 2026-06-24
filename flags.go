@@ -45,7 +45,7 @@ func parseOptions(kind string, args []string) (*options, error) {
 		fs.StringVar(&o.frpToken, "frp-token", "", "frp token")
 		fs.StringVar(&o.frpSk, "frp-sk", "", "frp 预共享 secretKey")
 	case "from-frpc":
-		fs.StringVar(&o.configPath, "config", "/etc/frp/frpc.toml", "frpc.toml 路径")
+		fs.StringVar(&o.configPath, "config", "", "frpc.toml 路径（留空=自动定位）")
 		fs.StringVar(&o.proxyName, "proxy", "", "用哪个 stcp proxy（有多个 stcp 时必填）")
 	}
 

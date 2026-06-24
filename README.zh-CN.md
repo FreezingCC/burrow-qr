@@ -51,9 +51,10 @@ burrow-qr from-frpc --proxy ssh \
   --user deploy --auth private_key --private-key-file ~/.ssh/id_ed25519
 ```
 
-`from-frpc` 会自动从 `frpc.toml`（默认 `/etc/frp/frpc.toml`）读出
-`serverAddr / serverPort / auth.token` 和指定 proxy 的 `secretKey`；你只需补上 SSH
-登录信息（这些不在 frpc.toml 里）。终端会直接画出二维码，用手机扫即可。
+`from-frpc` 会自动从 `frpc.toml` 读出 `serverAddr / serverPort / auth.token` 和
+指定 proxy 的 `secretKey`；你只需补上 SSH 登录信息（这些不在 frpc.toml 里）。
+配置路径**自动定位**——依次看运行中 frpc 进程的 `-c` 参数、systemd unit、常见路径，
+也可 `--config <路径>` 指定。终端会直接画出二维码，用手机扫即可。
 
 > 💡 推荐给手机单独建一把 **ed25519** 密钥（体积小，二维码稀疏好扫，可单独撤销，
 > 不暴露你的主力 key）：`ssh-keygen -t ed25519 -f ~/.ssh/burrow_phone`，把
@@ -100,7 +101,7 @@ burrow-qr direct \
 | `--invert` | 深色背景终端反色 |
 | `--print-url` | 同时打印 `burrow://` 原文（含密钥，注意 scrollback）|
 
-`from-frpc` 专属：`--config <frpc.toml 路径>`、`--proxy <stcp proxy 名>`。
+`from-frpc` 专属：`--config <路径>`（留空=自动定位）、`--proxy <stcp proxy 名>`。
 
 ## ⚠️ 安全
 
