@@ -1,0 +1,10 @@
+# build artifacts
+/burrow-qr
+/burrow-qr-*
+/dist/
+*.png
+
+# editor / OS
+.DS_Store
+.idea/
+.vscode/
